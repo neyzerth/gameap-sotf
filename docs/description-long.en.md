@@ -18,7 +18,7 @@
   id used by the binary.
 - **No extra files needed**: the Linux start command is self-contained
   (`xvfb-run` + `wine`), so the config works as-is after import. A wrapper-script variant
-  (`start.sh` in the repo) is also documented in the README.
+  ([`start.sh`](https://raw.githubusercontent.com/neyzerth/gameap-sotf/main/start.sh) in the repo) is also documented in the README.
 
 ## Requirements
 

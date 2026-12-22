@@ -18,7 +18,7 @@
   **Autosave-Intervall** und die vom Binary genutzte Steamworks-App-ID.
 - **Keine zusätzlichen Dateien nötig**: Der Linux-Startbefehl ist eigenständig
   (`xvfb-run` + `wine`), sodass die Konfiguration nach dem Import sofort funktioniert.
-  Im Repo liegt auch eine Variante mit Wrapper-Skript (`start.sh`), beschrieben in der
+  Im Repo liegt auch eine Variante mit Wrapper-Skript ([`start.sh`](https://raw.githubusercontent.com/neyzerth/gameap-sotf/main/start.sh)), beschrieben in der
   README.
 
 ## Voraussetzungen
