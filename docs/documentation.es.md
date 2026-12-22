@@ -25,7 +25,7 @@
 5. **Start**. El primer arranque tarda 2–4 min (crea el prefijo de Wine y genera la
    config) y puede decir *Please restart the server*; el segundo ya levanta el mundo.
 
-> Lanzador alternativo: el wrapper `start.sh` del repo (prepara Wine/Xvfb, prefijo
+> Lanzador alternativo: el wrapper `start.sh` del repo — descargar: https://raw.githubusercontent.com/neyzerth/gameap-sotf/main/start.sh — (prepara Wine/Xvfb, prefijo
 > dentro del server-dir, env `SteamAppId`/`SteamGameId`, `steam_appid.txt`). El comando
 > Linux del YAML publicado es autocontenido y no lo necesita; el wrapper queda para
 > quien lo prefiera. Si lo usas, súbelo a la raíz del server-dir y `chmod 755`.

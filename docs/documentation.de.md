@@ -26,7 +26,7 @@
    Konfigurationsgenerierung) und kann *Please restart the server* ausgeben; der
    zweite Start lädt die Welt.
 
-> Alternativer Launcher: das Wrapper-Skript `start.sh` im Repo (richtet Wine/Xvfb ein,
+> Alternativer Launcher: das Wrapper-Skript `start.sh` im Repo — herunterladen: https://raw.githubusercontent.com/neyzerth/gameap-sotf/main/start.sh — (richtet Wine/Xvfb ein,
 > Präfix im Server-Verzeichnis, Env `SteamAppId`/`SteamGameId`, `steam_appid.txt`). Der
 > Linux-Befehl der veröffentlichten YAML ist eigenständig und braucht es nicht; das
 > Skript ist für alle, die es bevorzugen. Wenn du es nutzt, lade es in die

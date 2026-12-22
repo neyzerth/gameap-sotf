@@ -25,7 +25,7 @@
 5. **Start**. First start takes 2–4 min (Wine prefix creation + config generation) and
    may print *Please restart the server*; the second start loads the world.
 
-> Alternative launcher: the `start.sh` wrapper in the repo (sets up Wine/Xvfb, prefix
+> Alternative launcher: the `start.sh` wrapper in the repo — download: https://raw.githubusercontent.com/neyzerth/gameap-sotf/main/start.sh — (sets up Wine/Xvfb, prefix
 > inside the server dir, `SteamAppId`/`SteamGameId` env, `steam_appid.txt`). The
 > published YAML's Linux command is self-contained and does not need it; the wrapper is
 > for anyone who prefers it. If you use the wrapper, upload it to the server-dir root
