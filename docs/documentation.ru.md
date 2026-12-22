@@ -55,7 +55,7 @@ sudo apt install -y wine xvfb
   сервера — ровно то, что делает официальный `StartSOTFDedicated.bat`. Шаблон даёт это
   через переменную `steam_app_id` (демон экспортирует каждую переменную как переменную
   окружения).
-- `-userdatapath ./configконцентрирует всё состояние в `config/`:
+- С флагом `-userdatapath ./config` всё состояние хранится в `config/`:
   `dedicatedserver.cfg`, `ownerswhitelist.txt`, `SonsGameSettings.cfg`, `Saves/`,
   `logs/`. Бэкап `config/` (сервер остановлен) — полный бэкап мира.
 - Флаги командной строки побеждают `dedicatedserver.cfg` — редактирование файла важно
