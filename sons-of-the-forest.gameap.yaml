@@ -1,0 +1,214 @@
+schema_version: '1.0'
+exported_at: '2026-12-22T00:00:00Z'
+exported_by: GameAP Config Store
+game:
+  code: sotf
+  name: Sons of the Forest
+  engine: Unity
+  engine_version: '1.0'
+  # 2465200 = "Sons Of The Forest Dedicated Server" (early access tool).
+  # Only a Windows depot exists, but steamcmd on Linux fetches it with the plain
+  # "+app_update 2465200" the daemon builds (verified: "Success! App '2465200'
+  # fully installed", 3.3 GB). No +@sSteamCmdForcePlatformType needed.
+  steam_app_id_linux: 2465200
+  steam_app_id_windows: 2465200
+mods:
+- name: Default
+  vars:
+  - var: hostname
+    default: Sons of the Forest
+    info: Server name
+    description: Name shown in the server list (ServerName).
+    rules:
+      max_length: 40
+    i18n:
+      es:
+        info: Nombre del servidor
+        description: Nombre que se muestra en la lista de servidores (ServerName).
+      ru:
+        info: Имя сервера
+        description: Имя, которое показывается в списке серверов (ServerName).
+      de:
+        info: Servername
+        description: Name, der in der Serverliste angezeigt wird (ServerName).
+  - var: maxplayers
+    default: '8'
+    info: Maximum players
+    type: int
+    admin_var: true
+    description: The game does not support more than 8 players.
+    rules:
+      min: 1
+      max: 8
+    i18n:
+      es:
+        info: Máximo de jugadores
+        description: La partida no admite más de 8 jugadores.
+      ru:
+        info: Максимальное количество игроков
+        description: Игра не поддерживает более 8 игроков.
+      de:
+        info: Maximale Spielerzahl
+        description: Das Spiel unterstützt nicht mehr als 8 Spieler.
+  - var: password
+    default: ''
+    info: Login password
+    type: password
+    description: Empty = no password. Maximum 40 characters.
+    rules:
+      max_length: 40
+    i18n:
+      es:
+        info: Contraseña para entrar
+        description: Vacío = sin contraseña. Máximo 40 caracteres.
+      ru:
+        info: Пароль для входа
+        description: Пусто = без пароля. Максимум 40 символов.
+      de:
+        info: Login-Passwort
+        description: Leer = kein Passwort. Maximal 40 Zeichen.
+  - var: gamemode
+    default: normal
+    info: Game mode
+    type: select
+    description: Only applied when creating a new world (empty slot).
+    options:
+    - value: normal
+      label: Normal
+    - value: hard
+      label: Hard
+    - value: hardsurvival
+      label: Hard Survival
+    - value: peaceful
+      label: Peaceful
+    - value: creative
+      label: Creative
+    i18n:
+      es:
+        info: Modo de juego
+        description: Solo se aplica al crear una partida nueva (slot vacío).
+      ru:
+        info: Режим игры
+        description: Применяется только при создании нового мира (пустой слот).
+      de:
+        info: Spielmodus
+        description: Wird nur beim Erstellen einer neuen Welt angewendet (leerer Slot).
+  - var: save_slot
+    default: '1'
+    info: Save slot
+    type: int
+    admin_var: true
+    description: Identifier of the saved world inside config/Saves/.
+    rules:
+      min: 1
+    i18n:
+      es:
+        info: Slot de partida
+        description: Identificador de la partida guardada dentro de config/Saves/.
+      ru:
+        info: Слот сохранения
+        description: Идентификатор сохранённого мира внутри config/Saves/.
+      de:
+        info: Speicher-Slot
+        description: Kennung der gespeicherten Welt innerhalb von config/Saves/.
+  - var: save_mode
+    default: continue
+    info: Save mode
+    type: select
+    admin_var: true
+    description: Continue loads (or creates) the slot. New DELETES the slot on every start.
+    options:
+    - value: continue
+      label: Continue the slot
+    - value: new
+      label: New world (overwrites slot)
+    i18n:
+      es:
+        info: Modo de guardado
+        description: Continuar carga (o crea) el slot. Nuevo BORRA el slot en cada arranque.
+      ru:
+        info: Режим сохранения
+        description: Continue загружает (или создаёт) слот. New УДАЛЯЕТ слот при каждом запуске.
+      de:
+        info: Speicher-Modus
+        description: Continue lädt (oder erstellt) den Slot. New LÖSCHT den Slot bei jedem Start.
+  - var: blobsync_port
+    default: '5562'
+    info: BlobSync port (UDP)
+    type: int
+    admin_var: true
+    description: Dedicated UDP port for BlobSync (game default is 9700).
+    rules:
+      min: 1
+      max: 65535
+    i18n:
+      es:
+        info: Puerto BlobSync (UDP)
+        description: Puerto UDP propio del BlobSync (el default del juego es 9700).
+      ru:
+        info: Порт BlobSync (UDP)
+        description: Отдельный UDP-порт для BlobSync (по умолчанию в игре — 9700).
+      de:
+        info: BlobSync-Port (UDP)
+        description: Eigener UDP-Port für BlobSync (Standard des Spiels ist 9700).
+  - var: skip_net_test
+    default: 'true'
+    info: Skip network test on start
+    type: bool
+    admin_var: true
+    true_value: 'true'
+    false_value: 'false'
+    description: The server self-tests its ports against Steam and refuses to start if they fail; behind NAT/Zerotier that test fails even though players can connect.
+    i18n:
+      es:
+        info: Saltar la prueba de red al arrancar
+        description: El servidor se autotestea los puertos contra Steam y no arranca si fallan; detrás de NAT/ZeroTier ese test falla aunque los jugadores puedan entrar.
+      ru:
+        info: Пропускать сетевой тест при запуске
+        description: Сервер проверяет свои порты через Steam и не запускается при неудаче; за NAT/Zerotier этот тест падает, даже если игроки могут подключиться.
+      de:
+        info: Netzwerk-Test beim Start überspringen
+        description: Der Server prüft seine Ports gegen Steam und startet sonst nicht; hinter NAT/Zerotier schlägt dieser Test fehl, obwohl Spieler verbinden können.
+  - var: save_interval
+    default: '120'
+    info: Autosave interval (seconds)
+    type: int
+    admin_var: true
+    description: The game only saves on this interval and does NOT save on shutdown — stopping the server without a fresh autosave loses progress since the last one. 120 s recommended.
+    rules:
+      min: 30
+      max: 3600
+    i18n:
+      es:
+        info: Intervalo de autoguardado (segundos)
+        description: 'El juego solo guarda en este intervalo y NO guarda al apagar — apagar sin un autosave reciente pierde el progreso desde el último. Recomendado: 120 s.'
+      ru:
+        info: Интервал автосохранения (секунды)
+        description: Игра сохраняется только с этим интервалом и НЕ сохраняет при выключении — остановка без свежего автосохранения теряет прогресс с последнего. Рекомендуется 120 с.
+      de:
+        info: Autosave-Intervall (Sekunden)
+        description: 'Das Spiel speichert nur in diesem Intervall und NICHT beim Herunterfahren — ein Stopp ohne frisches Autosave verliert Fortschritt seit dem letzten. Empfohlen: 120 s.'
+  - var: steam_app_id
+    default: '1326470'
+    info: Steamworks App ID (game)
+    type: int
+    admin_var: true
+    description: SonsOfTheForestDS needs SteamAppId/SteamGameId = the GAME app id (1326470), not the DS tool (2465200). The daemon exports every var as an environment variable, so the start command does not need it.
+    rules:
+      min: 1
+    i18n:
+      es:
+        info: App ID de Steamworks (juego)
+        description: SonsOfTheForestDS necesita SteamAppId/SteamGameId con el app id del JUEGO (1326470), no el de la herramienta DS (2465200). El daemon exporta cada var como variable de entorno, así que el comando de arranque no lo necesita.
+      ru:
+        info: App ID Steamworks (игра)
+        description: SonsOfTheForestDS нужны SteamAppId/SteamGameId с app id ИГРЫ (1326470), а не инструмента DS (2465200). Демон экспортирует каждую переменную как переменную окружения, поэтому в команде запуска она не нужна.
+      de:
+        info: Steamworks-App-ID (Spiel)
+        description: SonsOfTheForestDS braucht SteamAppId/SteamGameId mit der App-ID des SPIELS (1326470), nicht des DS-Tools (2465200). Der Daemon exportiert jede Variable als Umgebungsvariable, daher wird sie im Startbefehl nicht benötigt.
+  start_cmd_linux: /usr/bin/xvfb-run -a /usr/bin/wine ./SonsOfTheForestDS.exe -userdatapath ./config -dedicatedserver.IpAddress "0.0.0.0" -dedicatedserver.GamePort {port} -dedicatedserver.QueryPort {query_port} -dedicatedserver.BlobSyncPort {blobsync_port} -dedicatedserver.MaxPlayers {maxplayers} -dedicatedserver.ServerName "{hostname}" -dedicatedserver.Password "{password}" -dedicatedserver.GameMode {gamemode} -dedicatedserver.SaveSlot {save_slot} -dedicatedserver.SaveMode {save_mode} -dedicatedserver.SkipNetworkAccessibilityTest {skip_net_test} -dedicatedserver.SaveInterval {save_interval} -dedicatedserver.LogFilesEnabled "true" -dedicatedserver.TimestampLogFilenames "true"
+  start_cmd_windows: SonsOfTheForestDS.exe -userdatapath ./config -dedicatedserver.IpAddress "0.0.0.0" -dedicatedserver.GamePort {port} -dedicatedserver.QueryPort {query_port} -dedicatedserver.BlobSyncPort {blobsync_port} -dedicatedserver.MaxPlayers {maxplayers} -dedicatedserver.ServerName "{hostname}" -dedicatedserver.Password "{password}" -dedicatedserver.GameMode {gamemode} -dedicatedserver.SaveSlot {save_slot} -dedicatedserver.SaveMode {save_mode} -dedicatedserver.SkipNetworkAccessibilityTest {skip_net_test} -dedicatedserver.SaveInterval {save_interval} -dedicatedserver.LogFilesEnabled "true" -dedicatedserver.TimestampLogFilenames "true"
+  metadata:
+    wine_required: 'true'
+    needs_xvfb: 'true'
+    notes: Windows-only build; on Linux it runs under Wine + Xvfb (wrapper script named start.sh; see README). SteamAppId/SteamGameId come from the steam_app_id var.
