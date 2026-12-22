@@ -1,0 +1,1 @@
+Dedicated server for **Sons of the Forest** (Windows build, appid 2465200). On Linux it runs under Wine + Xvfb; on Windows natively. Includes password, game mode, save slot/mode and autosave interval variables. See the long description and documentation.

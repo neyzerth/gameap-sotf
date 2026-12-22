@@ -1,0 +1,1 @@
+Servidor dedicado para **Sons of the Forest** (build de Windows, appid 2465200). En Linux corre con Wine + Xvfb; en Windows de forma nativa. Incluye variables de contraseña, modo de juego, slot/modo de guardado e intervalo de autoguardado. Ver la descripción larga y la documentación.

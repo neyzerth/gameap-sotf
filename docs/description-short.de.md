@@ -1,0 +1,1 @@
+Dedizierter Server für **Sons of the Forest** (Windows-Build, App-ID 2465200). Unter Linux läuft er über Wine + Xvfb, unter Windows nativ. Enthält Variablen für Passwort, Spielmodus, Speicher-Slot/-Modus und Autosave-Intervall. Siehe die lange Beschreibung und die Dokumentation.
